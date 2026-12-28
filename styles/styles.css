@@ -1,0 +1,813 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+/*Common Across Site*/
+
+body { 
+    font-family: "Roboto";
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  margin: 50px 30px 50px 30px;
+  text-align: left !important;
+
+}
+
+h2 {
+  text-align: left !important;
+  text-decoration: underline;
+  margin: 30px; 
+}
+
+
+@media (max-width: 1200px) {
+
+h1 {
+ margin: 120px 30px 60px 10px!important;
+  }
+  h2 {
+    margin:30px 30px 30px 10px!important;
+  }
+  header p {
+  font-size: 20px!important;
+}
+}
+
+/*Header Across Site*/
+
+header {
+  border-bottom: 2px solid black;
+  background-color: white;
+}
+
+header p {
+  padding: 15px;
+  text-align: center;
+  font-size: 35px;
+  font-weight: bold;
+  color: red;
+}
+
+/*Large Screen Navbar Across Site*/
+
+#menu {
+  background-color: white;
+}
+
+.topnavlg {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 2px solid;
+  padding: 15px;
+  gap: 80px;
+  list-style-type: none;
+  justify-content: center;
+  background-color: white;
+}
+
+#header,
+#menu {
+  z-index: 100;
+}
+
+.stickynav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.start {
+  margin-left: 30px;
+  left: 0;
+  text-align: left;
+  position: absolute;
+  font-weight: bold;
+  color: red;
+}
+
+.end {
+  justify-content: flex-end;
+}
+
+/*Large and Small Screen Navbar Links*/
+
+nav ul li a {
+  text-decoration: none;
+  color: red;
+}
+
+nav ul li a:hover {
+  color: black;
+}
+
+/*Dropdown Burger*/
+
+.burger {
+  display: none;
+  width: 30px;
+  margin-left: 30px;
+  margin-top: 19px;
+  left: 0;
+  text-align: left;
+  position: absolute;
+}
+
+.burger button span {
+  width: 100%;
+  height: 5px;
+  background: red;
+  border-radius: 5px;
+  left: 0;
+  position: absolute;
+}
+
+button {
+  background: white;
+  border: none;
+  outline: none;
+
+}
+
+.burger span:nth-child(1) {
+  top: 0px;
+}
+
+.burger span:nth-child(2) {
+  top: 10px;
+}
+
+.burger span:nth-child(3) {
+  top: 20px;
+}
+
+.burgerMiddleAnimation1 {
+  animation: burgerMiddleAnimation1 1.5s ease-in-out forwards,
+    burgerMiddleFadeOut ease-in forwards 0.5s;
+}
+
+.burgerMiddleAnimation2 {
+  animation: burgerMiddleAnimation2 0.2s ease-in-out forwards,
+    burgerMiddleFadeIn ease-out forwards 1s;
+}
+
+@keyframes burgerMiddleAnimation1 {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-300px);
+  }
+}
+
+@keyframes burgerMiddleAnimation2 {
+  from {
+    transform: translateX(-300px);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes burgerMiddleFadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes burgerMiddleFadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.burgerTopAnimation1 {
+  animation: burgerTopAnimation1 0.2s ease-in-out forwards;
+}
+
+.burgerTopAnimation2 {
+  animation: burgerTopAnimation2 0.2s ease-in-out forwards;
+}
+
+@keyframes burgerTopAnimation1 {
+  from {
+    transform: rotate(0);
+    top: 0;
+  }
+
+  to {
+    transform: rotate(45deg);
+    top: 10px;
+  }
+}
+
+@keyframes burgerTopAnimation2 {
+  from {
+    transform: rotate(45deg);
+    top: 10px;
+  }
+
+  to {
+    transform: rotate(0);
+    top: 0;
+  }
+}
+
+.burgerBottomAnimation1 {
+  animation: burgerBottomAnimation1 0.2s ease-in-out forwards;
+}
+
+.burgerBottomAnimation2 {
+  animation: burgerBottomAnimation2 0.2s ease-in-out forwards;
+}
+
+@keyframes burgerBottomAnimation1 {
+  from {
+    transform: rotate(0);
+    top: 0;
+  }
+
+  to {
+    transform: rotate(-45deg);
+    top: 10px;
+  }
+}
+
+@keyframes burgerBottomAnimation2 {
+  from {
+    transform: rotate(-45deg);
+    top: 0px;
+  }
+
+  to {
+    transform: rotate(0);
+    top: 20px;
+  }
+}
+
+/*Navbar Dropdown*/
+
+.dropdownnav {
+  display: none;
+}
+
+.dropdownsm, .dropdownsm2 {
+  display: flex block;
+  flex-direction: column;
+  position: fixed;
+  top: 60px;
+  gap: 30px;
+  border-right: 2px solid black;
+  border-bottom: 2px solid black;
+  width: 200px;
+  height: 100%;
+  background-color: white;
+  z-index: 1;
+  padding: 30px;
+  list-style-type: none;
+  animation: navAnimation1 0.2s ease-in-out forwards;
+}
+
+.dropdownsm2 {
+  animation: navAnimation2 0.2s ease-in-out forwards;
+}
+
+@keyframes navAnimation1 {
+  from {
+    transform: translateX(-300px);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes navAnimation2 {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-300px);
+  }
+}
+
+.dropdownsm2 li,
+.dropdownsm li {
+  border-bottom: 1px solid black;
+  
+}
+
+/*Respnpsive Nav and Header Code*/
+
+@media (max-width: 1200px) {
+  .topnavlg {
+    display: none;
+  }
+
+  .burger {
+    display: inline-block;
+  }
+
+  
+  header {
+    position: fixed;
+    top: 0;
+    background-color: white;
+    width: 100%;
+    z-index: 1;
+  }
+}
+  
+
+@media (min-width: 1200px) {
+  .dropdownsm {
+    display: none;
+  }
+   .burger {
+    display: none;
+  }
+}
+/*Home Page Main*/
+
+
+.paragraphHome {
+  width: 60%;
+  margin: 40px auto;
+  text-align: center;
+  padding: 10px;
+  font-size: 18px;
+  line-height: 1.5;
+  border-left: 2px solid black;
+  border-right: 2px solid black;
+  margin-top: 150px;
+}
+
+@media (max-width: 1200px) {
+.paragraphHome {
+  font-size: 16px;
+}
+}
+.actualSVG {
+  stroke-width: 1px;
+  text-align: center;
+  font-family: 'Roboto';
+  font-size: 25px;
+  margin-top: 75px;
+}
+
+.hw {
+  position: absolute;
+  font-size: 100px;
+  font-family: "Roboto";
+  left: 95px;
+  top: 187px;
+}
+
+.hwAnimation {
+  animation: hwAnimation 1s linear infinite;
+}
+
+@keyframes hwAnimation {
+  0% {
+    font-size: 100px;
+    top: 187px;
+    left: 95px;
+  }
+  50% {
+    font-size: 110px;
+    top: 180px;
+    left: 85px;
+  }
+
+  100% {
+    font-size: 100px;
+    top: 187px;
+    left: 95px;
+  }
+}
+
+.textCircleContainer {
+  display: block;
+  margin: auto;
+  position: relative;
+  height: 350px;
+  width: 350px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.parent {
+  position: relative;
+}
+
+.circularAnimation {
+  animation: circularAnimation 15s linear infinite;
+}
+
+@keyframes circularAnimation {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/*Paragraph for Each Page*/
+
+.paragraph {
+  width: 60%;
+  margin: 40px auto;
+  text-align: center;
+  padding: 10px;
+  font-size: 18px;
+  line-height: 1.5;
+  border-left: 2px solid black;
+  border-right: 2px solid black;
+  margin-top: 50px;
+}
+
+
+@media (max-width: 1200px) {
+.paragraph {
+  font-size: 16px;
+}
+}
+/*Grid For Each Page*/
+
+
+.overallGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(auto, 1fr);
+    gap: 4px;
+    width: 75%;
+    margin: 20px auto;
+}
+
+.gridImage {
+max-width: 100%;
+height: 100%;
+object-fit: cover;
+vertical-align: middle;
+}
+
+.gridImage:hover, .flexImage:hover {
+  transform: scale(1.03);
+}
+
+
+/*Flex For Each Page*/
+
+
+.overallFlex{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 75%;
+    Justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.flexImage {
+max-width: 30%;
+height: 30%;
+}
+
+.gridImage:hover {
+  transform: scale(1.03);
+}
+
+/* Full-Screen Lightbox Overlay */
+.lightbox {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 999; /* Sits on top of everything */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9); /* Dark semi-transparent background */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Lightbox Image */
+.lightbox-content {
+  max-width: 90%;
+  max-height: 85%;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+/* Close Button (X) */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #fff;
+  font-size: 60px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #bbb;
+}
+
+
+/*Copywriting and Content Page*/
+
+.readingParagraph {
+  margin: auto;
+  width: 75%;
+}
+
+.readingParagraph > p {
+  font-size: 18px;
+}
+.readingParagraph > h3 {
+  margin: 50px 0px 10px 0px !important;
+  text-align: left !important;
+  font-size: 25px;
+}
+.readingParagraph > h4 {
+  margin: 15px 0px 10px 0px;
+  text-align: left !important;
+  font-size: 20px;
+}
+
+.readingParagraph > p {
+  margin-bottom: 10px;
+  text-align: left;
+}
+
+.bottomheadline {
+  padding-bottom: 60px;
+}
+
+@media (min-width: 380px) and (max-width: 685px) {
+.close-btn {top:0px}
+}
+
+/*Screenwriting Page*/
+
+
+      .accomplishments {
+        font-size: 18px;
+        line-height: 1.5;
+        margin: 0 auto 0 auto;
+        width: 50%;
+      }
+
+    .gridShellScreen {
+      display: grid;
+    grid-template-columns: 1fr 2fr;
+    grid-auto-rows: minmax(auto, 1fr);
+    gap: 20px;
+    width: 75%;
+    margin: 20px auto;
+    align-items: center;
+      
+    }
+
+    .screenplayGridImage {
+max-width: 100%;
+height: 100%;
+object-fit: cover;
+vertical-align: middle;
+align-self: center;
+}
+
+.gridShellScreen > p  {
+  font-size: 18px;
+}
+
+@media (max-width: 1000px) {
+
+.gridShellScreen {
+  grid-template-columns: 1fr 1fr;
+}
+.gridShellScreen > p {
+  font-size: 16px;
+}
+  .accomplishments {
+        font-size: 16px;
+      }
+}
+
+@media (max-width: 600px) {
+  .gridShellScreen {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(auto, auto); }
+    
+    .screenplayGridParagraph {
+      margin-bottom: 50px;
+    }
+ 
+
+}
+
+
+
+/*Footer Across Site*/
+
+footer > ul {
+  list-style-type: none;
+  text-decoration: none;
+  display: flex;
+  gap: 20px;
+  padding: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-left: 50px;
+  padding-right: 50px;
+}
+
+footer > ul > li > a {
+  text-decoration: none;
+  color: red;
+}
+
+footer > ul > li > a:hover {
+  color: black;
+}
+
+footer > p {
+  font-weight: bold;
+  padding-bottom: 20px;
+}
+
+footer {
+  text-align: center;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border-top: 3px solid black;
+  border-bottom: 3px solid black;
+  background-color: white;
+}
+
+footer > a > svg {
+  padding: 20px;
+}
+
+footer > a:nth-of-type(1) {
+  color: blue;
+}
+
+footer > a:nth-of-type(2) {
+  color: blue;
+}
+
+footer > a:nth-of-type(3) {
+  color: rgb(12, 199, 237);
+}
+
+footer > a:nth-of-type(4) {
+  color: red;
+}
+
+footer > a:nth-of-type(5) {
+  color: black;
+}
+
+footer > a:nth-of-type(6) {
+  color: black;
+}
+
+@media (max-width: 800px) {
+  footer > ul {
+    flex-direction: column;
+    flex-wrap: wrap;
+    text-align: left;
+    padding-left: 30px;
+    padding-right: 0;
+  }
+
+  footer > ul > p {
+    display: none;
+  }
+
+  footer > ul > li {
+    border-bottom: 1px solid black;
+    padding-bottom: 10px;
+    width: 200px;
+  }
+}
+
+/*Contact-About*/
+
+.contactflex {
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  padding: 20px;
+  margin-bottom: 60px;
+  margin-left: 20px;
+  font-family: "Roboto";
+}
+
+.contactform {
+  padding: 20px;
+}
+
+.contactInput {
+  width: 80%;
+  height: 20px;
+  padding: 10px;
+  font-family: "Roboto";
+  font-size: 20px;
+}
+
+.contactLabel {
+  font-weight: bold;
+  font-size: 20px;
+  font-family: "Roboto";
+}
+
+.contactTextArea {
+  width: 80%;
+  height: 180px;
+  padding: 10px;
+  font-family: "Roboto";
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.contactsetup {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
+.contactp a {
+  text-decoration: none;
+}
+
+.contactform p:not(.textarea) {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 1000px) {
+
+  .contactp {
+    font-size: 20px;
+    margin: 0 30px 0 30px;
+  }
+
+  .contactsetup {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contactInput,
+  .contactTextArea {
+    width: 100%;
+  }
+
+  .contactflex {
+    margin-bottom: auto;
+    margin-left: auto;
+  }
+}
+
+.generalButton {
+  border-radius: 20%;
+  padding: 10px;
+  background-color: blue;
+  color: white;
+  font-size: 20px;
+  margin-top: 0;
+  transition: color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.generalButton:hover {
+  background-color: white;
+  color: blue;
+  box-shadow: 0 10px 10px -10px black;
+  transform: translateY(-10px);
+}
+
+.contacth1 {
+text-align: center;
+}
